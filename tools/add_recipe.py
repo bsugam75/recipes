@@ -100,13 +100,13 @@ def main(url, category, data):
     page = fetch(url)
     r = get_recipe(page)
     if not r:
-        print("ERROR: no recipe data found on that page (site may be paywalled or blocking bots)")
+        print("::error::no recipe data found on that page (site may be paywalled or blocking bots)")
         return 2
     title = clean(r.get("name", ""))
     ings = [{"text": clean(i)} for i in (r.get("recipeIngredient") or r.get("ingredients") or []) if clean(i)]
     steps = steps_of(r.get("recipeInstructions"))
     if not title or not ings or not steps:
-        print("ERROR: recipe data incomplete (title/ingredients/steps missing)")
+        print("::error::recipe data incomplete (title/ingredients/steps missing)")
         return 2
     y = r.get("recipeYield")
     if isinstance(y, list):
@@ -136,5 +136,10 @@ def main(url, category, data):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    sys.exit(main(sys.argv[1].strip(), (sys.argv[2].strip() if len(sys.argv) > 2 else ""),
-                  sys.argv[3] if len(sys.argv) > 3 else "data"))
+    try:
+        code = main(sys.argv[1].strip(), (sys.argv[2].strip() if len(sys.argv) > 2 else ""),
+                    sys.argv[3] if len(sys.argv) > 3 else "data")
+    except Exception as ex:
+        print(f"::error::Import failed: {type(ex).__name__}: {ex}")
+        code = 1
+    sys.exit(code)
