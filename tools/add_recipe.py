@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Import a recipe from a web page into data/recipes/.
+
+Usage: add_recipe.py <url> [category] [data_dir]
+Reads the schema.org Recipe JSON-LD that most recipe sites publish.
+Exits non-zero (with a message) if no usable recipe is found.
+"""
+import html, io, json, os, re, sys, urllib.request
+
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/17.0 Safari/605.1.15")
+
+
+def fetch(url, binary=False):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read()
+    return data if binary else data.decode(r.headers.get_content_charset() or "utf-8", "replace")
+
+
+def clean(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", str(s)))
+    return re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:80] or "recipe"
+
+
+def find_recipe(node):
+    if isinstance(node, list):
+        for n in node:
+            r = find_recipe(n)
+            if r:
+                return r
+    elif isinstance(node, dict):
+        t = node.get("@type")
+        if t == "Recipe" or (isinstance(t, list) and "Recipe" in t):
+            return node
+        for k in ("@graph", "mainEntity", "mainEntityOfPage"):
+            if k in node:
+                r = find_recipe(node[k])
+                if r:
+                    return r
+    return None
+
+
+def get_recipe(page):
+    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(html.unescape(m.group(1).strip()) if m.group(1).strip().startswith("&") else m.group(1).strip())
+        except ValueError:
+            continue
+        r = find_recipe(data)
+        if r:
+            return r
+    return None
+
+
+def steps_of(instr):
+    out = []
+    if isinstance(instr, str):
+        for line in re.split(r"\n+", instr):
+            if clean(line):
+                out.append({"text": clean(line)})
+    elif isinstance(instr, list):
+        for x in instr:
+            if isinstance(x, str):
+                out += steps_of(x)
+            elif isinstance(x, dict):
+                if x.get("@type") == "HowToSection" or "itemListElement" in x:
+                    if x.get("name"):
+                        out.append({"group": clean(x["name"])})
+                    out += steps_of(x.get("itemListElement", []))
+                elif x.get("text") or x.get("name"):
+                    out.append({"text": clean(x.get("text") or x.get("name"))})
+    elif isinstance(instr, dict):
+        out += steps_of([instr])
+    return out
+
+
+def image_url(img):
+    if isinstance(img, str):
+        return img
+    if isinstance(img, list) and img:
+        return image_url(img[0])
+    if isinstance(img, dict):
+        return img.get("url") or img.get("contentUrl")
+    return None
+
+
+def main(url, category, data):
+    rd = os.path.join(data, "recipes")
+    os.makedirs(rd, exist_ok=True)
+    os.makedirs(os.path.join(data, "photos"), exist_ok=True)
+    for fn in os.listdir(rd):
+        if fn.endswith(".json") and json.load(open(os.path.join(rd, fn))).get("source") == url:
+            print(f"Already added: {fn}")
+            return 0
+    page = fetch(url)
+    r = get_recipe(page)
+    if not r:
+        print("ERROR: no recipe data found on that page (site may be paywalled or blocking bots)")
+        return 2
+    title = clean(r.get("name", ""))
+    ings = [{"text": clean(i)} for i in (r.get("recipeIngredient") or r.get("ingredients") or []) if clean(i)]
+    steps = steps_of(r.get("recipeInstructions"))
+    if not title or not ings or not steps:
+        print("ERROR: recipe data incomplete (title/ingredients/steps missing)")
+        return 2
+    y = r.get("recipeYield")
+    if isinstance(y, list):
+        y = y[0] if y else ""
+    slug, n = slugify(title), 2
+    base = slug
+    while os.path.exists(os.path.join(rd, slug + ".json")):
+        slug = f"{base}-{n}"; n += 1
+    rec = {"title": title, "category": category or "New", "yield": clean(y or ""),
+           "source": url, "ingredients": ings, "steps": steps, "notes": []}
+    iu = image_url(r.get("image"))
+    if iu:
+        try:
+            from PIL import Image, ImageOps
+            im = Image.open(io.BytesIO(fetch(urllib.request.urljoin(url, iu), binary=True)))
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((1000, 1000))
+            im.save(os.path.join(data, "photos", slug + ".jpg"), "JPEG", quality=80, optimize=True)
+            rec["image"] = f"photos/{slug}.jpg"
+        except Exception as ex:  # a missing photo should not block the recipe
+            print(f"warning: could not save photo ({ex})")
+    json.dump(rec, open(os.path.join(rd, slug + ".json"), "w"), indent=1, ensure_ascii=False)
+    print(f"Added '{title}' to '{rec['category']}' ({len(ings)} ingredients, {len(steps)} steps) as {slug}")
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    sys.exit(main(sys.argv[1].strip(), (sys.argv[2].strip() if len(sys.argv) > 2 else ""),
+                  sys.argv[3] if len(sys.argv) > 3 else "data"))

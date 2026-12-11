@@ -1,0 +1,125 @@
+{
+ "title": "Lemon Loaf",
+ "category": "Loafs",
+ "yield": "4 loafs (32 slices), 6 loafs (48 slices) [ qty for 4 (qty for 6) ]",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "teaspoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "6 (9)",
+   "unit": "cups",
+   "item": "all-purpose flour"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "tablespoons",
+   "item": "lemon zest (from approximately 6-7 lemons)"
+  },
+  {
+   "qty": "1 (1 ½ )",
+   "unit": "cup",
+   "item": "lemon juice (from approximately 6-7 lemons)"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "cups",
+   "item": "vegetable oil"
+  },
+  {
+   "qty": "12 (18)",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "cups",
+   "item": "granulated sugar"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "cups",
+   "item": "greek yogurt (or sub sour cream)"
+  },
+  {
+   "qty": "5 (7 ½ )",
+   "unit": "cups",
+   "item": "powdered sugar (for glaze)"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer on medium, mix eggs, sugar, yogurt, and oil until combined"
+  },
+  {
+   "text": "Add in lemon zest and ½ cup of the lemon juice and mix to combine"
+  },
+  {
+   "text": "Turn mixer to low and add flour in thirds letting it incorporate in between"
+  },
+  {
+   "group": "Preparing Pans"
+  },
+  {
+   "text": "Spray 4 loaf pans with non-stick cooking spray"
+  },
+  {
+   "text": "Divide batter evenly across the 4 pans and tap on surface to remove any air bubbles"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 350 degrees"
+  },
+  {
+   "text": "Bake 45-50 min until a toothpick comes out clean, rotating once half way through"
+  },
+  {
+   "group": "Make Glaze"
+  },
+  {
+   "text": "While loafs bake, in a small bowl gradually add remaining lemon juice to the powdered sugar and stir"
+  },
+  {
+   "text": "Glaze should be thick but be able to be drizzled (you may not need all of the remaining lemon juice)"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Allow loafs to cool for 30 min and then turn out onto baking sheet and let completely cool"
+  },
+  {
+   "text": "Spread glaze evenly on top of each loaf, covering completely (okay to let some run down the side)"
+  },
+  {
+   "text": "After glaze has dried, store in an airtight container for up to 3 days"
+  },
+  {
+   "text": "For longer storage, freeze loafs in an airtight container up to 1 month (do not stack to protect glaze from damage)"
+  },
+  {
+   "text": "Prior to serving, shave off the end of each load and then cut into 8 equal slices"
+  }
+ ],
+ "notes": [],
+ "image": "photos/lemon-loaf.jpg"
+}

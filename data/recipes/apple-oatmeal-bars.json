@@ -1,0 +1,118 @@
+{
+ "title": "Apple Oatmeal Bars",
+ "category": "Bars",
+ "yield": "1 Tray (20 pieces)",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "4 ½",
+   "unit": "cups",
+   "item": "old-fashioned rolled oats (gluten free)"
+  },
+  {
+   "qty": "3",
+   "unit": "cups",
+   "item": "gluten free oat flour (same oats as above ground in a food processor)"
+  },
+  {
+   "qty": "1 ½",
+   "unit": "cups",
+   "item": "baking powder"
+  },
+  {
+   "qty": "¾",
+   "unit": "teaspoon",
+   "item": "salt"
+  },
+  {
+   "qty": "4 ½",
+   "unit": "teaspoons",
+   "item": "cinnamon"
+  },
+  {
+   "qty": "1 2/3",
+   "unit": "cup",
+   "item": "almond milk"
+  },
+  {
+   "qty": "1",
+   "unit": "cup",
+   "item": "no-sugar added applesauce"
+  },
+  {
+   "qty": "1",
+   "unit": "cup",
+   "item": "pure maple syrup"
+  },
+  {
+   "qty": "¾",
+   "unit": "cup",
+   "item": "coconut oil (melted and cooled)"
+  },
+  {
+   "qty": "3",
+   "unit": "teaspoons",
+   "item": "vanilla"
+  },
+  {
+   "qty": "3",
+   "unit": "",
+   "item": "apples peeled and grated (Granny Smith or Honeycrisp)"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Melt coconut oil and let cool"
+  },
+  {
+   "text": "In a large bowl, combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In a medium bowl, mix to combine milk, coconut oil, applesauce, maple syrup, and vanilla"
+  },
+  {
+   "text": "Add liquid ingredients to dry ingredients and stir to combine"
+  },
+  {
+   "text": "Fold in grated apples"
+  },
+  {
+   "group": "Prepare Pans"
+  },
+  {
+   "text": "Spray baking sheet and side with non-stick cooking spray and line with parchment paper"
+  },
+  {
+   "text": "Spread batter evenly, reaching all sides, and smooth to make a flat surface"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 325 degrees"
+  },
+  {
+   "text": "Bake 35-40 min until surface begins to turn golden brown, rotating once half way through"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Allow pan to cool for 10 min and then freeze for 30 min before cutting into squares"
+  },
+  {
+   "text": "Store in an airtight container for up to 3 days"
+  },
+  {
+   "text": "For longer storage, freeze in an airtight container up to 1 month"
+  }
+ ],
+ "notes": [],
+ "image": "photos/apple-oatmeal-bars.jpg"
+}

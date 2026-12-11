@@ -1,0 +1,111 @@
+{
+ "title": "Chocolate Chip Biscotti",
+ "category": "Biscotti",
+ "yield": "24 Pieces",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "4",
+   "unit": "cups",
+   "item": "flour"
+  },
+  {
+   "qty": "¼",
+   "unit": "teaspoon",
+   "item": "cinnamon"
+  },
+  {
+   "qty": "2",
+   "unit": "teaspoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "½",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "½",
+   "unit": "cup",
+   "item": "unsalted butter (room temperature)"
+  },
+  {
+   "qty": "2",
+   "unit": "cups",
+   "item": "granulated sugar"
+  },
+  {
+   "qty": "6",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "2",
+   "unit": "teaspoons",
+   "item": "vanilla extract"
+  },
+  {
+   "qty": "2",
+   "unit": "cups",
+   "item": "semi-sweet mini chocolate chips"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer on medium, cream butter and sugar until light and fluffy (1-2 min)"
+  },
+  {
+   "text": "Continue mixing and add eggs one at a time and then vanilla scraping down sides as needed"
+  },
+  {
+   "text": "Turn mixer to low and add dry ingredients, half at a time, allowing to combine in between"
+  },
+  {
+   "text": "Add chocolate chips and mix until combined"
+  },
+  {
+   "group": "Preparing Dough"
+  },
+  {
+   "text": "Divide dough into 2 equal size balls"
+  },
+  {
+   "text": "On a baking sheets lined with silicone mats and dusted with flour, roll each ball into a log approx. 4” wide and 1” tall"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 350 degrees. Place in center of oven and bake for 20-25 mins, rotating halfway through"
+  },
+  {
+   "text": "When top is firm, remove from oven and let cool for 15-20 min. Reduce oven to 325 degrees."
+  },
+  {
+   "text": "On a cutting board with a serrated knife, trim edges and slice remaining log into ¾” pieces"
+  },
+  {
+   "text": "Return pieces to baking sheet on their side and continue to bake 6 min more per side (12 min total)"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Cooled biscotti should be stored at room temperature in an airtight container up to 1 week"
+  },
+  {
+   "text": "For longer storage, freeze cooled biscotti in an airtight container up to 1 month"
+  }
+ ],
+ "notes": [],
+ "image": "photos/chocolate-chip-biscotti.jpg"
+}

@@ -1,0 +1,102 @@
+{
+ "title": "Bacon Cheddar Chive Scones",
+ "category": "Scones",
+ "yield": "24 Scones",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "4",
+   "unit": "tablespoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "2",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "8",
+   "unit": "teaspoons",
+   "item": "granulated sugar"
+  },
+  {
+   "qty": "8",
+   "unit": "cups",
+   "item": "all-purpose flour"
+  },
+  {
+   "qty": "1",
+   "unit": "cup",
+   "item": "unsalted butter frozen (2 sticks/½ block)"
+  },
+  {
+   "qty": "3 ½",
+   "unit": "cups",
+   "item": "heavy cream"
+  },
+  {
+   "qty": "4",
+   "unit": "cups",
+   "item": "grated cheddar cheese"
+  },
+  {
+   "qty": "1",
+   "unit": "cup",
+   "item": "chopped chives or green onion"
+  },
+  {
+   "qty": "4",
+   "unit": "cups",
+   "item": "cooked and crumbled bacon"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "Grate butter and cut into dry ingredients until large pieces are no longer visible"
+  },
+  {
+   "text": "Mix in chives, cheese and bacon until evenly distributed"
+  },
+  {
+   "text": "Add cream to dry ingredients and fold in until all flour is absorbed into mixture"
+  },
+  {
+   "group": "Shaping Scones"
+  },
+  {
+   "text": "Using the 4oz grey scoop, place a level scoop of batter on a silicone lined baking sheet"
+  },
+  {
+   "text": "Flatten slightly with the palm of your hand to make a dome shape"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 350 degrees"
+  },
+  {
+   "text": "Bake 18 min (longer if frozen) until firm and bottom edges are slightly browned, rotating once half way through"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Store in air tight plastic containers when completely cooled up to 3 days"
+  },
+  {
+   "text": "Freeze unbaked scones in an airtight container lined with parchment paper for up to 1 month"
+  }
+ ],
+ "notes": [],
+ "image": "photos/bacon-cheddar-chive-scones.jpg"
+}

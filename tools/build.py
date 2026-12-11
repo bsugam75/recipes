@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Build the recipe site from data/recipes/*.json.  Usage: build.py <data_dir> <out_dir>"""
+import hashlib, html, json, os, re, shutil, sys
+
+BASE_URL = os.environ.get("BASE_URL", "https://bsugam75.github.io/recipes/")
+SITE_TITLE = os.environ.get("SITE_TITLE", "Recipes")
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def ing_text(i):
+    if "text" in i:
+        return i["text"]
+    return " ".join(x for x in (i.get("qty", ""), i.get("unit", ""), i.get("item", "")) if x)
+
+
+CSS = """
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--acc:#b5532a;--card:#faf7f4}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f7;--mut:#a1a1a6;--line:#2c2c2e;--acc:#ff9f6b;--card:#1c1c1e}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--fg);
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:680px;margin:0 auto;padding:16px 18px 60px}
+h1{font-size:30px;line-height:1.15;margin:.4em 0 .2em}
+h2{font-size:20px;margin:1.6em 0 .5em;color:var(--acc)}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:1.2em 0 .3em}
+a{color:var(--acc);text-decoration:none}
+.back{display:inline-block;margin:6px 0;font-size:16px}
+.meta{color:var(--mut);margin:0 0 8px}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:8px 0 4px}
+.cat{margin-top:1.4em;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+ul.list{list-style:none;padding:0;margin:6px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+ul.list li+li{border-top:1px solid var(--line)}
+ul.list a{display:block;padding:12px 14px;color:var(--fg)}
+ul.ing{list-style:none;padding:0;margin:0}
+ul.ing li{padding:7px 0;border-bottom:1px solid var(--line)}
+ul.ing .q{font-weight:600;display:inline-block;min-width:4.4em}
+ol.steps{padding-left:1.3em;margin:.2em 0}
+ol.steps li{padding:5px 0}
+.notes{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px}
+.hidden{display:none}
+.hero{width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin:6px 0 10px;display:block}
+@media print{.back,input{display:none}}
+"""
+
+SEARCH_JS = """
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
+ document.querySelectorAll('ul.list li').forEach(li=>{li.classList.toggle('hidden',v&&!li.textContent.toLowerCase().includes(v))});
+ document.querySelectorAll('section.c').forEach(s=>{s.classList.toggle('hidden',!s.querySelector('li:not(.hidden)'))});});
+"""
+
+HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<link rel="manifest" href="{root}manifest.json">
+<link rel="apple-touch-icon" href="{root}icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{site}">
+<meta name="theme-color" content="#b5532a">{og}
+<style>{css}</style>{extra}</head><body><main>"""
+
+FOOT = """</main><script>
+if('serviceWorker' in navigator){{navigator.serviceWorker.register('{root}sw.js').catch(()=>{{}})}}
+</script>{js}</body></html>"""
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def recipe_ld(r, url, img=None):
+    ing = [ing_text(i) for i in r["ingredients"] if "group" not in i]
+    instr, sec = [], None
+    for s in r["steps"]:
+        if "group" in s:
+            sec = {"@type": "HowToSection", "name": s["group"], "itemListElement": []}
+            instr.append(sec)
+        else:
+            step = {"@type": "HowToStep", "text": s["text"]}
+            (sec["itemListElement"] if sec else instr).append(step)
+    ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
+          "url": url, "recipeCategory": r["category"], "recipeIngredient": ing,
+          "recipeInstructions": instr}
+    if img:
+        ld["image"] = [BASE_URL + img]
+    if r["yield"]:
+        ld["recipeYield"] = r["yield"]
+    if r["notes"]:
+        ld["description"] = " ".join(r["notes"])
+    return ld
+
+
+def recipe_page(r, slug, img=None):
+    url = BASE_URL + f"r/{slug}.html"
+    ld = json.dumps(recipe_ld(r, url, img), ensure_ascii=False).replace("</", "<\\/")
+    extra = f'<script type="application/ld+json">{ld}</script>'
+    og = f'<meta property="og:image" content="{BASE_URL}{img}">' if img else ""
+    o = [HEAD.format(title=e(r["title"]), root="../", site=e(SITE_TITLE), css=CSS, extra=extra, og=og)]
+    o.append(f'<a class="back" href="../index.html">‹ All recipes</a><h1>{e(r["title"])}</h1>')
+    if img:
+        o.append(f'<img class="hero" src="../{img}" alt="{e(r["title"])}">')
+    o.append(f'<p class="meta">{e(r["category"])}' + (f' · Yield: {e(r["yield"])}' if r["yield"] else "") + "</p>")
+    if r.get("source"):
+        host = re.sub(r"^https?://(www\.)?", "", r["source"]).split("/")[0]
+        o.append(f'<p class="meta">Source: <a href="{e(r["source"])}">{e(host)}</a></p>')
+    if r["ingredients"]:
+        o.append("<h2>Ingredients</h2>")
+        open_ul = False
+        for i in r["ingredients"]:
+            if "group" in i:
+                if open_ul: o.append("</ul>")
+                o.append(f'<h3>{e(i["group"])}</h3><ul class="ing">'); open_ul = True
+            else:
+                if not open_ul: o.append('<ul class="ing">'); open_ul = True
+                if "text" in i:
+                    o.append(f'<li>{e(i["text"])}</li>')
+                else:
+                    q = " ".join(x for x in (i["qty"], i["unit"]) if x)
+                    o.append(f'<li><span class="q">{e(q)}</span> {e(i["item"])}</li>')
+        if open_ul: o.append("</ul>")
+    if r["steps"]:
+        o.append("<h2>Instructions</h2>")
+        open_ol = False
+        for s in r["steps"]:
+            if "group" in s:
+                if open_ol: o.append("</ol>")
+                o.append(f'<h3>{e(s["group"])}</h3><ol class="steps">'); open_ol = True
+            else:
+                if not open_ol: o.append('<ol class="steps">'); open_ol = True
+                o.append(f'<li>{e(s["text"])}</li>')
+        if open_ol: o.append("</ol>")
+    if r["notes"]:
+        o.append('<h2>Notes</h2><div class="notes">' + "".join(f"<p>{e(n)}</p>" for n in r["notes"]) + "</div>")
+    o.append(FOOT.format(root="../", js=""))
+    return "".join(o)
+
+
+def index_page(cats, slugs):
+    o = [HEAD.format(title=e(SITE_TITLE), root="", site=e(SITE_TITLE), css=CSS, extra="", og="")]
+    o.append(f"<h1>{e(SITE_TITLE)}</h1>")
+    o.append('<input id="q" type="search" placeholder="Search recipes" autocomplete="off">')
+    for c in cats:
+        if not c["recipes"]: continue
+        o.append(f'<section class="c"><div class="cat">{e(c["name"])}</div><ul class="list">')
+        for r in c["recipes"]:
+            o.append(f'<li><a href="r/{slugs[id(r)]}.html">{e(r["title"])}</a></li>')
+        o.append("</ul></section>")
+    o.append(FOOT.format(root="", js=f"<script>{SEARCH_JS}</script>"))
+    return "".join(o)
+
+
+def make_icon(path, size):
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (size, size), "#b5532a")
+    d = ImageDraw.Draw(im)
+    s = size
+    # simple chef-hat-ish cake glyph: plate + cake + candle
+    d.rounded_rectangle((s*.18, s*.55, s*.82, s*.80), s*.05, fill="#fff")
+    d.rounded_rectangle((s*.26, s*.38, s*.74, s*.58), s*.05, fill="#ffe3d0")
+    d.rectangle((s*.48, s*.22, s*.52, s*.38), fill="#fff")
+    d.ellipse((s*.47, s*.15, s*.53, s*.23), fill="#ffd166")
+    im.save(path)
+
+
+def load(data):
+    cfg = {}
+    cp = os.path.join(data, "config.json")
+    if os.path.exists(cp):
+        cfg = json.load(open(cp))
+    recipes = []
+    rd = os.path.join(data, "recipes")
+    for fn in sorted(os.listdir(rd)):
+        if fn.endswith(".json"):
+            r = json.load(open(os.path.join(rd, fn)))
+            r["_slug"] = fn[:-5]
+            for k in ("yield", "source"):
+                r.setdefault(k, "")
+            for k in ("ingredients", "steps", "notes"):
+                r.setdefault(k, [])
+            recipes.append(r)
+    order = cfg.get("categories", [])
+    names = sorted({r["category"] for r in recipes}, key=lambda n: (order.index(n) if n in order else 999, n.lower()))
+    cats = [{"name": n, "recipes": sorted([r for r in recipes if r["category"] == n], key=lambda r: r["title"].lower())} for n in names]
+    return cats
+
+
+def main(data, out):
+    cats = load(data)
+    os.makedirs(out, exist_ok=True)
+    for name in os.listdir(out):
+        if name == ".git":
+            continue
+        p = os.path.join(out, name)
+        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    os.makedirs(os.path.join(out, "r")); os.makedirs(os.path.join(out, "img"))
+    slugs, files = {}, []
+    for c in cats:
+        for r in c["recipes"]:
+            s = r["_slug"]; slugs[id(r)] = s
+            img = None
+            if r.get("image"):
+                src = os.path.join(data, r["image"])
+                if os.path.exists(src):
+                    img = f"img/{s}.jpg"
+                    shutil.copy(src, os.path.join(out, img)); files.append(img)
+            with open(os.path.join(out, "r", s + ".html"), "w") as f:
+                f.write(recipe_page(r, s, img))
+            files.append(f"r/{s}.html")
+    with open(os.path.join(out, "index.html"), "w") as f:
+        f.write(index_page(cats, slugs))
+    json.dump([c["name"] for c in cats], open(os.path.join(out, "categories.json"), "w"))
+    for sz in (180, 192, 512):
+        make_icon(os.path.join(out, f"icon-{sz}.png"), sz)
+    json.dump({"name": SITE_TITLE, "short_name": SITE_TITLE, "start_url": "./index.html",
+               "scope": "./", "display": "standalone", "background_color": "#ffffff",
+               "theme_color": "#b5532a",
+               "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+                         {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]},
+              open(os.path.join(out, "manifest.json"), "w"), indent=1)
+    precache = ["./", "index.html", "manifest.json", "icon-180.png"] + files
+    h = hashlib.sha1()
+    for p in precache:
+        h.update(open(os.path.join(out, p if p != "./" else "index.html"), "rb").read())
+    ver = h.hexdigest()[:10]
+    with open(os.path.join(out, "sw.js"), "w") as f:
+        f.write(f"""const CACHE='recipes-{ver}';
+const FILES={json.dumps(precache)};
+self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))}});
+self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
+self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;
+ e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(hit=>hit||fetch(e.request)))}});
+""")
+    open(os.path.join(out, ".nojekyll"), "w").close()
+    print(f"Built {sum(len(c['recipes']) for c in cats)} recipes in {len(cats)} categories -> {out} (cache v{ver})")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

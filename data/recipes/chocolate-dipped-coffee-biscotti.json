@@ -1,0 +1,124 @@
+{
+ "title": "Chocolate-Dipped Coffee Biscotti",
+ "category": "Biscotti",
+ "yield": "30 Pieces",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "4",
+   "unit": "cups",
+   "item": "flour"
+  },
+  {
+   "qty": "1 ½",
+   "unit": "cups",
+   "item": "sugar"
+  },
+  {
+   "qty": "1",
+   "unit": "teaspoon",
+   "item": "baking soda"
+  },
+  {
+   "qty": "1",
+   "unit": "teaspoon",
+   "item": "baking powder"
+  },
+  {
+   "qty": "1",
+   "unit": "teaspoon",
+   "item": "salt"
+  },
+  {
+   "qty": "1",
+   "unit": "teaspoon",
+   "item": "cinnamon"
+  },
+  {
+   "qty": "½",
+   "unit": "cup",
+   "item": "cooled coffee or espresso"
+  },
+  {
+   "qty": "2",
+   "unit": "tablespoons",
+   "item": "milk"
+  },
+  {
+   "qty": "2",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "2",
+   "unit": "teaspoons",
+   "item": "vanilla extract"
+  },
+  {
+   "qty": "1",
+   "unit": "cup",
+   "item": "chocolate chips"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer, combine coffee, milk, vanilla, and eggs"
+  },
+  {
+   "text": "On slow speed, slowly add in dry ingredients until dough is formed."
+  },
+  {
+   "group": "Preparing Dough"
+  },
+  {
+   "text": "Divide dough into 2 equal size balls"
+  },
+  {
+   "text": "On a baking sheets lined with silicone mats and dusted with flour, roll each ball into a log approx. 4” wide and 1” tall"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 350 degrees. Place in center of oven and bake for 30 mins, rotating halfway through."
+  },
+  {
+   "text": "When top is firm, remove from oven and let cool for 15-20 min. Reduce oven to 325 degrees."
+  },
+  {
+   "text": "On a cutting board with a serrated knife, trim edges and slice remaining log into ¾” pieces"
+  },
+  {
+   "text": "Return pieces to baking sheet on their side and continue to bake 6 min more per side. Let cool on a wire rack."
+  },
+  {
+   "group": "Dipping"
+  },
+  {
+   "text": "Melt chocolate in a heat proof bowl over boiling water."
+  },
+  {
+   "text": "Dip one end of each cooled biscotti in the chocolate. Return to wire rack and let chocolate set."
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Cooled biscotti should be stored at room temperature in an airtight container up to 1 week"
+  },
+  {
+   "text": "For longer storage, freeze cooled biscotti in an airtight container up to 1 month"
+  }
+ ],
+ "notes": [],
+ "image": "photos/chocolate-dipped-coffee-biscotti.jpg"
+}

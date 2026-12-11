@@ -1,0 +1,108 @@
+{
+ "title": "Blueberry Muffins",
+ "category": "Muffins",
+ "yield": "28 Jumbo Size Muffins",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "8",
+   "unit": "cups",
+   "item": "flour"
+  },
+  {
+   "qty": "2",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "8",
+   "unit": "teaspoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "2",
+   "unit": "cups",
+   "item": "butter (1 block)"
+  },
+  {
+   "qty": "5",
+   "unit": "cups",
+   "item": "sugar"
+  },
+  {
+   "qty": "8",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "4",
+   "unit": "teaspoons",
+   "item": "vanilla"
+  },
+  {
+   "qty": "2",
+   "unit": "cups",
+   "item": "milk"
+  },
+  {
+   "qty": "4",
+   "unit": "cups",
+   "item": "blueberries (1 cup crushed, 3 cups whole)"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer on medium cream butter and sugar until light and fluffy"
+  },
+  {
+   "text": "Mix in eggs 2 at a time beating well in between. Mix in vanilla."
+  },
+  {
+   "text": "Turn mixer to low and add dry ingredients in thirds alternating with the milk, letting blend in between."
+  },
+  {
+   "text": "Add in crushed blueberries and mix together. Fold in whole blueberries until just combined."
+  },
+  {
+   "group": "Scooping Muffins"
+  },
+  {
+   "text": "Line muffin pan with muffin liners"
+  },
+  {
+   "text": "Using the 2oz blue scoop, place 2 level scoops in each liner"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 325 degrees"
+  },
+  {
+   "text": "Bake 30-35 min until a toothpick comes out clean, rotating once half way through"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Unused batter can be refrigerated in an airtight container up to 3 days"
+  },
+  {
+   "text": "After muffins are completely cooled, store in an airtight container with paper towels to absorb moisture up to 3 days"
+  },
+  {
+   "text": "For longer storage, freeze cooled muffins in an airtight container up to 1 month"
+  }
+ ],
+ "notes": [],
+ "image": "photos/blueberry-muffins.jpg"
+}

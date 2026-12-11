@@ -1,0 +1,76 @@
+{
+ "title": "Nutella Rice Krispy Bars",
+ "category": "Bars",
+ "yield": "12 Pieces (9x13 pan)",
+ "source": "",
+ "ingredients": [
+  {
+   "qty": "6",
+   "unit": "cups",
+   "item": "rice krispies cereal"
+  },
+  {
+   "qty": "4",
+   "unit": "tablespoons",
+   "item": "unsalted butter"
+  },
+  {
+   "qty": "1",
+   "unit": "package",
+   "item": "marshmallows (10.5 oz)"
+  },
+  {
+   "qty": "¾",
+   "unit": "cup",
+   "item": "Nutella"
+  },
+  {
+   "qty": "2",
+   "unit": "tablespoons",
+   "item": "cocoa"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Mix cereal and cocoa in a bowl and set aside"
+  },
+  {
+   "text": "In a large pot on medium heat, melt butter."
+  },
+  {
+   "text": "Add marshmallows to the pot and keep mixing until marshmallows are melted."
+  },
+  {
+   "text": "Remove from heat and add Nutella. Mix until combined."
+  },
+  {
+   "text": "Add cereal and mix again until combined."
+  },
+  {
+   "group": "Finishing"
+  },
+  {
+   "text": "Spread into baking pan greased with butter spray"
+  },
+  {
+   "text": "Flatten cereal with the back of a spatula or fondant smoother."
+  },
+  {
+   "text": "Cover and let set 1 hour."
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Cut into 12 pieces (rows of 3x4)"
+  },
+  {
+   "text": "Wrap tightly in plastic and store up to 3 days"
+  }
+ ],
+ "notes": [],
+ "image": "photos/nutella-rice-krispy-bars.jpg"
+}

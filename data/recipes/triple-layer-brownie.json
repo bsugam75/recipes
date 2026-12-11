@@ -1,0 +1,164 @@
+{
+ "title": "Triple Layer Brownie",
+ "category": "Brownies",
+ "yield": "2 Trays (40 pieces)",
+ "source": "",
+ "ingredients": [
+  {
+   "qty": "48",
+   "unit": "ounces",
+   "item": "chocolate"
+  },
+  {
+   "qty": "3",
+   "unit": "cups",
+   "item": "unsalted butter (1 ½ bocks)"
+  },
+  {
+   "qty": "12",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "4 ½",
+   "unit": "cups",
+   "item": "light brown sugar"
+  },
+  {
+   "qty": "1 ½",
+   "unit": "cups",
+   "item": "cocoa powder"
+  },
+  {
+   "qty": "4",
+   "unit": "tablespoons",
+   "item": "vanilla"
+  },
+  {
+   "qty": "3",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "2",
+   "unit": "cups",
+   "item": "flour"
+  },
+  {
+   "qty": "3",
+   "unit": "cups",
+   "item": "unsalted butter (1 ½ bocks)"
+  },
+  {
+   "qty": "8",
+   "unit": "ounces",
+   "item": "cream cheese (1 package)"
+  },
+  {
+   "qty": "1",
+   "unit": "teaspoon",
+   "item": "salt"
+  },
+  {
+   "qty": "12",
+   "unit": "cups",
+   "item": "powdered sugar"
+  },
+  {
+   "qty": "",
+   "unit": "",
+   "item": "flavor ingredients (see notes below)"
+  },
+  {
+   "qty": "36",
+   "unit": "ounces",
+   "item": "chocolate"
+  },
+  {
+   "qty": "1 ½",
+   "unit": "cups",
+   "item": "heavy cream"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Make Brownie"
+  },
+  {
+   "text": "In a heat proof bowl over boiling water, melt chocolate and butter and stir until smooth. Let cool until just warm."
+  },
+  {
+   "text": "Meanwhile in a large bowl, whisk eggs. Whisk in brown sugar until light and smooth."
+  },
+  {
+   "text": "Whisk in cocoa powder, vanilla and salt. Add in chocolate mixture and stir until smooth."
+  },
+  {
+   "text": "Fold in flour until combined."
+  },
+  {
+   "text": "Spread evenly in sheets pans lined with parchment paper and butter spray."
+  },
+  {
+   "text": "Bake at 350 degrees for 20-25 min until an inserted toothpick has only a few moist crumbs"
+  },
+  {
+   "text": "Let cool COMPLETELY before adding buttercream layer (at least 1 hour)"
+  },
+  {
+   "group": "Buttercream Layer"
+  },
+  {
+   "text": "Meanwhile, in the bowl of a stand mixer, at medium speed beat butter and cream cheese together until combined."
+  },
+  {
+   "text": "Add salt and flavor ingredients and mix until smooth."
+  },
+  {
+   "text": "Reduce to low and gradually add powdered sugar. Scrape sides as needed."
+  },
+  {
+   "text": "Once fully combined, increase speed and beat until smooth."
+  },
+  {
+   "text": "Spread buttercream evenly on top of brownie layer covering completely."
+  },
+  {
+   "text": "Chill in refrigerator until buttercream is set and firm (approx. 30 min)"
+  },
+  {
+   "group": "Ganache Layer"
+  },
+  {
+   "text": "In a heat proof bowl over boiling water, melt chocolate and heavy cream and stir until smooth."
+  },
+  {
+   "text": "Let cool until just warm, continuing to stir to keep smooth."
+  },
+  {
+   "text": "Spread on top of buttercream layer evenly, being careful not to mix into buttercream."
+  },
+  {
+   "text": "Chill in refrigerator until ganache is set and firm (approx. 1 hour)"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Cut brownies into 20 pieces per tray (rows of 4 x 5) with a large knife wiping in between cuts."
+  },
+  {
+   "text": "Store in an airtight container on parchment paper for up to 3 days in the refrigerator."
+  },
+  {
+   "text": "For longer storage, freeze in an airtight container up to 1 month."
+  }
+ ],
+ "notes": [
+  "Mint: 4 tablespoons crème de menthe Torani syrup or 6 teaspoons peppermint extract",
+  "Peanut Butter: 4-6 tablespoons peanut butter to taste",
+  "Raspberry: 4-6 tablespoons raspberry preserves to taste",
+  "Espresso: 4 shots espresso"
+ ],
+ "image": "photos/triple-layer-brownie.jpg"
+}

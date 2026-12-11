@@ -1,0 +1,145 @@
+{
+ "title": "Blueberry Lemon Loaf",
+ "category": "Loafs",
+ "yield": "4 loafs (32 slices), 6 loafs (48 slices) [ qty for 4 (qty for 6) ]",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "cups",
+   "item": "flour"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "teaspoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "teaspoons",
+   "item": "baking soda"
+  },
+  {
+   "qty": "1 (1.5)",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "cups",
+   "item": "sugar"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "tablespoons",
+   "item": "lemon zest"
+  },
+  {
+   "qty": "3 (4.5)",
+   "unit": "cups",
+   "item": "buttermilk (or milk with 1 tbsp per cup white vinegar)"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "teaspoons",
+   "item": "vanilla"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "tablespoons",
+   "item": "melted unsalted butter"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "tablespoons",
+   "item": "canola oil (or vegetable oil)"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "cups",
+   "item": "blueberries"
+  },
+  {
+   "group": "For Glaze"
+  },
+  {
+   "qty": "¾ (1)",
+   "unit": "cup",
+   "item": "sugar"
+  },
+  {
+   "qty": "½ ( ¾ )",
+   "unit": "cup",
+   "item": "lemon juice"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer on medium, mix sugar, lemon zest, buttermilk, eggs, vanilla, butter and oil"
+  },
+  {
+   "text": "Turn mixer to low and add dry ingredients in thirds letting it incorporate in between (scrape down sides as needed)"
+  },
+  {
+   "text": "Add in blueberries and mix until just incorporated (do not overmix)"
+  },
+  {
+   "group": "Preparing Pans"
+  },
+  {
+   "text": "Spray loaf pans with non-stick cooking spray"
+  },
+  {
+   "text": "Divide batter evenly across the pans and tap on surface to remove any air bubbles"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 350 degrees"
+  },
+  {
+   "text": "Bake 55-60 min until a toothpick comes out clean, rotating pans once half way through"
+  },
+  {
+   "group": "Make Glaze"
+  },
+  {
+   "text": "In a small saucepan combine sugar and lemon juice, boil and then reduce, stirring until sugar is dissolved"
+  },
+  {
+   "text": "Brush on loafs while still warm"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Allow loafs to cool for 30 min and then turn out onto baking sheet and let completely cool"
+  },
+  {
+   "text": "Store wrapped tightly in plastic wrap for up to 3 days"
+  },
+  {
+   "text": "For longer storage, freeze wrapped in plastic up to 1 month (do not stack until frozen to protect glaze from damage)"
+  },
+  {
+   "text": "Prior to serving, shave off the end of each load and then cut into 8 equal slices"
+  }
+ ],
+ "notes": [],
+ "image": "photos/blueberry-lemon-loaf.jpg"
+}

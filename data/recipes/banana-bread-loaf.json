@@ -1,0 +1,128 @@
+{
+ "title": "Banana Bread Loaf",
+ "category": "Loafs",
+ "yield": "4 loafs (32 slices), 6 loafs (48 slices) [ qty for 4 (qty for 6) ]",
+ "source": "",
+ "ingredients": [
+  {
+   "group": "Pre-Mix Dry Ingredients"
+  },
+  {
+   "qty": "8 (12)",
+   "unit": "cups",
+   "item": "all-purpose flour"
+  },
+  {
+   "qty": "3 (4 ½ )",
+   "unit": "teaspoons",
+   "item": "baking soda"
+  },
+  {
+   "qty": "1 (1 ½ )",
+   "unit": "teaspoons",
+   "item": "baking powder"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "teaspoons",
+   "item": "salt"
+  },
+  {
+   "qty": "1 (1 ½ )",
+   "unit": "teaspoons",
+   "item": "cinnamon"
+  },
+  {
+   "qty": "½ (1)",
+   "unit": "teaspoons",
+   "item": "nutmeg"
+  },
+  {
+   "qty": "4 (6)",
+   "unit": "",
+   "item": "eggs"
+  },
+  {
+   "qty": "4 ½ (6 ¾ )",
+   "unit": "cups",
+   "item": "sugar"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "cups",
+   "item": "vegetable oil"
+  },
+  {
+   "qty": "½ ( ¾ )",
+   "unit": "cups",
+   "item": "milk"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "teaspoons",
+   "item": "vanilla"
+  },
+  {
+   "qty": "12 (18)",
+   "unit": "",
+   "item": "ripe bananas mashed (hand mash or use blender)"
+  },
+  {
+   "qty": "2 (3)",
+   "unit": "cups",
+   "item": "chopped walnuts"
+  }
+ ],
+ "steps": [
+  {
+   "group": "Batter Prep"
+  },
+  {
+   "text": "Combine dry ingredients in a large mixing bowl with a whisk"
+  },
+  {
+   "text": "In the bowl of a stand mixer on medium mix eggs, sugar, oil, milk and vanilla"
+  },
+  {
+   "text": "Add in mashed banana, mix to combine"
+  },
+  {
+   "text": "Turn mixer to low and add dry ingredients in thirds letting it incorporate in between. Mix until blended and smooth."
+  },
+  {
+   "group": "Preparing Pans"
+  },
+  {
+   "text": "Spray loaf pans with non-stick cooking spray"
+  },
+  {
+   "text": "Divide batter evenly across the pans and tap on surface to remove any air bubbles"
+  },
+  {
+   "text": "Sprinkle entire top of each loaf with chopped walnuts, gently press into batter (but do not cover)"
+  },
+  {
+   "group": "Baking"
+  },
+  {
+   "text": "Preheat oven to 325 degrees"
+  },
+  {
+   "text": "Bake 60-65 min until a toothpick comes out clean, rotating once half way through"
+  },
+  {
+   "group": "Storage"
+  },
+  {
+   "text": "Allow loafs to cool for 30 min and then turn out onto baking sheet and let completely cool"
+  },
+  {
+   "text": "Store wrapped tightly in plastic wrap for up to 3 days or for longer storage, freeze wrapped in plastic up to 1 month"
+  },
+  {
+   "text": "Prior to serving, shave off the end of each load and then cut into 8 equal slices"
+  }
+ ],
+ "notes": [],
+ "image": "photos/banana-bread-loaf.jpg"
+}
