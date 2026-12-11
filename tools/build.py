@@ -288,6 +288,11 @@ def main(data, out):
     with open(os.path.join(out, "index.html"), "w") as f:
         f.write(index_page(cats, slugs))
     json.dump([c["name"] for c in cats] + ["+ New category..."], open(os.path.join(out, "categories.json"), "w"))
+    json.dump({"categories": [c["name"] for c in cats],
+               "recipes": [{"slug": r["_slug"], "title": r["title"], "category": c["name"],
+                            "image": (f"img/{r['_slug']}.jpg" if r.get("image") else None)}
+                           for c in cats for r in c["recipes"]]},
+              open(os.path.join(out, "recipes.json"), "w"), ensure_ascii=False)
     for sz in (180, 192, 512):
         make_icon(os.path.join(out, f"icon-{sz}.png"), sz)
     json.dump({"name": SITE_TITLE, "short_name": SITE_TITLE, "start_url": "./index.html",
