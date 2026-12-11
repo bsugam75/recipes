@@ -81,28 +81,64 @@ END_H = re.compile(r"^(notes?|tips?|nutrition|nutritional|print|share|pin|did yo
 def html_recipe(page, url):
     """Best effort: read Ingredients/Directions sections out of plain post text."""
     lines = page_lines(page)
+    found = _by_headings(page, lines) or _by_quantities(page, lines)
+    return found
+
+
+def _meta(page, lines):
+    m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', page, re.I) \
+        or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I) or re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+    title = clean(m.group(1)) if m else "Recipe"
+    title = re.split(r"\s+[|–—-]\s+", title)[0]
+    im = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page, re.I)
+    return title, (im.group(1) if im else None)
+
+
+QTY = re.compile(r"^(\d|[½¼¾⅓⅔⅛]|an? |one |two |three |pinch|dash|zest|juice)", re.I)
+
+
+def _by_quantities(page, lines):
+    """No headings: a run of quantity-led lines is the ingredients; long sentence lines after it are the steps."""
+    for i in range(len(lines) - 3):
+        if not all(QTY.match(lines[i + k]) and len(lines[i + k]) < 140 for k in range(3)):
+            continue
+        j = i
+        while j < len(lines) and not (len(lines[j]) >= 70 and not QTY.match(lines[j])):
+            if len(lines[j]) > 140:
+                break
+            j += 1
+        ings = lines[i:j]
+        steps = []
+        for x in lines[j:j + 40]:
+            if len(x) < 40 or END_H.match(x):
+                break
+            steps.append(x)
+        if len(ings) >= 3 and steps:
+            title, img = _meta(page, lines)
+            return {"name": title, "recipeIngredient": ings, "recipeInstructions": steps,
+                    "recipeYield": "", "image": img}
+    return None
+
+
+def _by_headings(page, lines):
     for i, ln in enumerate(lines):
         if not ING_H.match(ln):
             continue
         j = next((k for k in range(i + 1, min(i + 60, len(lines))) if STEP_H.match(lines[k])), None)
         if j is None:
             continue
-        ings = [x for x in lines[i + 1:j] if not x.endswith(":") or re.search(r"\d", x)]
+        ings = lines[i + 1:j]
         steps = []
         for x in lines[j + 1:j + 60]:
             if END_H.match(x):
                 break
             steps.append(x)
         if len(ings) >= 2 and steps:
-            m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', page, re.I) \
-                or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I) or re.search(r"<title>(.*?)</title>", page, re.S | re.I)
-            title = clean(m.group(1)) if m else "Recipe"
-            title = re.split(r"\s+[|–—-]\s+", title)[0]
-            im = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page, re.I)
+            title, img = _meta(page, lines)
             yl = next((x for x in lines[max(0, i - 8):i] if re.match(r"(yield|serves?|makes|servings)\b", x, re.I)), "")
             return {"name": title, "recipeIngredient": ings, "recipeInstructions": steps,
                     "recipeYield": re.sub(r"^(yield|serves?|makes|servings)\b[:\s]*", "", yl, flags=re.I),
-                    "image": im.group(1) if im else None}
+                    "image": img}
     return None
 
 
@@ -192,7 +228,8 @@ def main(url, category, data, recipe_json=""):
         print("::error::no recipe data found on that page (site may be paywalled or blocking bots)")
         return 2
     title = clean(r.get("name", ""))
-    ings = [{"text": clean(i)} for i in (r.get("recipeIngredient") or r.get("ingredients") or []) if clean(i)]
+    ings = [{"group": clean(i).rstrip(":")} if clean(i).endswith(":") and not re.search(r"\d", clean(i)) else {"text": clean(i)}
+            for i in (r.get("recipeIngredient") or r.get("ingredients") or []) if clean(i)]
     steps = steps_of(r.get("recipeInstructions"))
     if not title or not ings or not steps:
         print("::error::recipe data incomplete (title/ingredients/steps missing)")
