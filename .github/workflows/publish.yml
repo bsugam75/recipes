@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,5 +70,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-      - id: deploy
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Retry deploy if the first attempt failed
+        if: steps.deploy1.outcome == 'failure'
+        id: deploy
+        run: sleep 20
+      - name: Deploy (retry)
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
