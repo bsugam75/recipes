@@ -45,7 +45,10 @@ ol.steps li{padding:5px 0}
 .top{display:flex;align-items:center;justify-content:space-between}
 .editbtn{font:inherit;font-size:16px;color:var(--acc);background:none;border:0;padding:8px 4px}
 .x{display:none;font:inherit;border:0;background:none;color:#d70015;font-size:20px;line-height:1;padding:10px 14px}
-body.editing .x{display:block}
+body.editing .x,body.editing .mv{display:block}
+.mv{display:none;font:inherit;border:0;background:none;color:var(--acc);font-size:15px;padding:10px 6px}
+ul.list li .mv{position:absolute;right:42px;top:50%;transform:translateY(-50%)}
+.cat .mv{position:static;font-size:13px;text-transform:none;letter-spacing:0;padding:4px 8px}
 ul.list li{position:relative}
 ul.list li .x{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .cat{display:flex;align-items:center;justify-content:space-between}
@@ -71,15 +74,33 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 const eb=document.getElementById('edit');
 eb.onclick=()=>{const on=document.body.classList.toggle('editing');eb.textContent=on?'Done':'Edit'};
 document.getElementById('forget').onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);toast('Saved token removed from this device')};
-async function send(action,target){
+async function send(action,target,value){
  if(!tok()){const v=prompt('Paste your GitHub token (it stays on this device only):');if(!v)return false;localStorage.setItem(KEY,v.trim())}
- let r;try{r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/publish.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{action:action,target:target}})})}
+ let r;try{r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/publish.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{action:action,target:target,value:value||''}})})}
  catch(e){alert('No connection. Try again when you are online.');return false}
  if(r.status===204)return true;
  if(r.status===401||r.status===403||r.status===404){localStorage.removeItem(KEY);alert('GitHub rejected the token ('+r.status+'). Tap the delete button again to enter a new one.')}
- else alert('Delete failed ('+r.status+').');
+ else alert('Request failed ('+r.status+').');
  return false}
+const cats=()=>[...document.querySelectorAll('section.c .cat span')].map(s=>s.textContent);
 document.addEventListener('click',async ev=>{
+ const m=ev.target.closest('.mv');
+ if(m){ev.preventDefault();
+  if(m.dataset.rename!==undefined){
+   const old=m.dataset.rename,nv=(prompt('Rename category "'+old+'" to:',old)||'').trim();
+   if(!nv||nv===old)return;
+   if(await send('rename_category',old,nv)){const sec=m.closest('section.c');sec.querySelector('.cat span').textContent=nv;sec.querySelectorAll('[data-cat],[data-rename]').forEach(e=>{if(e.dataset.cat!==undefined)e.dataset.cat=nv;if(e.dataset.rename!==undefined)e.dataset.rename=nv});toast('Renaming... the site updates in about a minute')}
+   return}
+  const li=m.closest('li'),list=cats(),cur=li.closest('section.c').querySelector('.cat span').textContent;
+  const ans=(prompt('Move "'+li.dataset.title+'" to which category?\n\n'+list.map((c,i)=>(i+1)+') '+c).join('\n')+'\n\nType a number, or type a new category name:')||'').trim();
+  if(!ans)return;
+  const dest=/^\d+$/.test(ans)&&list[+ans-1]?list[+ans-1]:ans;
+  if(dest===cur)return;
+  if(await send('move_recipe',li.dataset.slug,dest)){
+   const tgt=[...document.querySelectorAll('section.c')].find(s=>s.querySelector('.cat span').textContent===dest);
+   if(tgt){tgt.querySelector('ul.list').appendChild(li);tgt.classList.remove('gone')}else{li.classList.add('gone');pend[li.dataset.slug]=Date.now();savePend()}
+   sweep();toast(tgt?'Moving... the site updates in about a minute':'Moving to a new category... it appears in about a minute')}
+  return}
  const b=ev.target.closest('.x');if(!b)return;ev.preventDefault();
  if(b.dataset.cat!==undefined){
   const sec=b.closest('section.c'),lis=[...sec.querySelectorAll('li[data-slug]')];
@@ -194,11 +215,12 @@ def index_page(cats, slugs):
     for c in cats:
         if not c["recipes"]: continue
         o.append(f'<section class="c"><div class="cat"><span>{e(c["name"])}</span>'
-                 f'<button class="x" data-cat="{e(c["name"])}">Delete category</button></div><ul class="list">')
+                 f'<span><button class="mv" data-rename="{e(c["name"])}">Rename</button>'
+                 f'<button class="x" data-cat="{e(c["name"])}">Delete category</button></span></div><ul class="list">')
         for r in c["recipes"]:
             sl = slugs[id(r)]
             o.append(f'<li data-slug="{e(sl)}" data-title="{e(r["title"])}"><a href="r/{sl}.html">{e(r["title"])}</a>'
-                     f'<button class="x" aria-label="Delete {e(r["title"])}">\u2715</button></li>')
+                     f'<button class="mv">Move</button><button class="x" aria-label="Delete {e(r["title"])}">\u2715</button></li>')
         o.append("</ul></section>")
     o.append('<p class="editonly"><a href="#" id="forget">Forget saved token on this device</a></p><div id="toast"></div>')
     o.append(FOOT.format(root="", js=f"<script>{SEARCH_JS}</script><script>{EDIT_JS}</script>"))

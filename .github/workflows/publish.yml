@@ -20,6 +20,10 @@ on:
         description: Recipe slug or category name for the action
         required: false
         type: string
+      value:
+        description: New category name (for move_recipe / rename_category)
+        required: false
+        type: string
       new_category:
         description: Optional new category name (overrides category)
         required: false
@@ -64,16 +68,19 @@ jobs:
         env:
           ACTION: ${{ inputs.action }}
           TARGET: ${{ inputs.target }}
+          VALUE: ${{ inputs.value }}
         run: |
           case "$ACTION" in
             delete_recipe)   python tools/manage.py delete "$TARGET" ;;
             delete_category) python tools/manage.py delete-category "$TARGET" ;;
+            move_recipe)     python tools/manage.py move "$TARGET" "$VALUE" ;;
+            rename_category) python tools/manage.py rename-category "$TARGET" "$VALUE" ;;
             *) echo "::error::unknown action: $ACTION"; exit 1 ;;
           esac
           git config user.name "recipe-bot"
           git config user.email "recipe-bot@users.noreply.github.com"
           git add -A data
-          git diff --cached --quiet || git commit -m "Manage: $ACTION $TARGET"
+          git diff --cached --quiet || git commit -m "Manage: $ACTION $TARGET $VALUE"
           git push
       - name: Import recipe
         if: ${{ inputs.url != '' || inputs.recipe_json != '' }}

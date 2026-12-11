@@ -57,17 +57,21 @@ def main(a):
             for s in cats[c]:
                 print(f"   {s}  ({recs[s]['title']})")
     elif cmd == "move":
-        slug, cat = args[0], " ".join(args[1:])
+        slug, cat = args[0], " ".join(args[1:]).strip()
+        if slug not in recs or not cat:
+            sys.exit("usage: move <existing slug> <category>")
         recs[slug]["category"] = cat; save(slug, recs[slug]); print(f"{slug} -> {cat}")
     elif cmd == "rename-category":
-        old, new = args
+        old, new = args[0], " ".join(args[1:]).strip()
+        if not new:
+            sys.exit("usage: rename-category <old> <new>")
         n = 0
         for s, r in recs.items():
             if r["category"] == old:
                 r["category"] = new; save(s, r); n += 1
         if os.path.exists(cfg_path()):
             c = json.load(open(cfg_path()))
-            c["categories"] = [new if x == old else x for x in c.get("categories", [])]
+            c["categories"] = list(dict.fromkeys(new if x == old else x for x in c.get("categories", [])))
             json.dump(c, open(cfg_path(), "w"), indent=1)
         print(f"renamed {n} recipes")
     elif cmd == "delete":
