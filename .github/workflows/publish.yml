@@ -38,6 +38,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - name: Show received inputs
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          URL: ${{ inputs.url }}
+          CATEGORY: ${{ inputs.category }}
+          RECIPE_JSON: ${{ inputs.recipe_json }}
+        run: |
+          echo "::notice title=Inputs received::url=[$URL] category=[$CATEGORY] recipe_json_chars=${#RECIPE_JSON} recipe_json_start=[${RECIPE_JSON:0:120}]"
       - name: Import recipe
         if: ${{ inputs.url != '' }}
         env:
