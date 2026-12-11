@@ -7,12 +7,15 @@ Exits non-zero (with a message) if no usable recipe is found.
 """
 import html, io, json, os, re, sys, urllib.request
 
+# Browser-like headers: some sites reject obvious scripts
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/17.0 Safari/605.1.15")
 
 
 def fetch(url, binary=False):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA, "Accept": "text/html,application/xhtml+xml,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     return data if binary else data.decode(r.headers.get_content_charset() or "utf-8", "replace")
@@ -89,7 +92,7 @@ def image_url(img):
     return None
 
 
-def main(url, category, data):
+def main(url, category, data, recipe_json=""):
     rd = os.path.join(data, "recipes")
     os.makedirs(rd, exist_ok=True)
     os.makedirs(os.path.join(data, "photos"), exist_ok=True)
@@ -97,8 +100,10 @@ def main(url, category, data):
         if fn.endswith(".json") and json.load(open(os.path.join(rd, fn))).get("source") == url:
             print(f"Already added: {fn}")
             return 0
-    page = fetch(url)
-    r = get_recipe(page)
+    if recipe_json.strip():
+        r = find_recipe(json.loads(recipe_json))   # data supplied by the phone
+    else:
+        r = get_recipe(fetch(url))
     if not r:
         print("::error::no recipe data found on that page (site may be paywalled or blocking bots)")
         return 2
@@ -138,7 +143,8 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     try:
         code = main(sys.argv[1].strip(), (sys.argv[2].strip() if len(sys.argv) > 2 else ""),
-                    sys.argv[3] if len(sys.argv) > 3 else "data")
+                    sys.argv[3] if len(sys.argv) > 3 else "data",
+                    os.environ.get("RECIPE_JSON", ""))
     except Exception as ex:
         print(f"::error::Import failed: {type(ex).__name__}: {ex}")
         code = 1

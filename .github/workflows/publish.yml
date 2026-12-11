@@ -12,6 +12,10 @@ on:
         description: Category for the new recipe
         required: false
         type: string
+      recipe_json:
+        description: Recipe data read from the page by the iPhone Shortcut (optional)
+        required: false
+        type: string
 
 concurrency:
   group: pages
@@ -39,6 +43,7 @@ jobs:
         env:
           URL: ${{ inputs.url }}
           CATEGORY: ${{ inputs.category }}
+          RECIPE_JSON: ${{ inputs.recipe_json }}
         run: |
           python tools/add_recipe.py "$URL" "$CATEGORY" data
           git config user.name "recipe-bot"
