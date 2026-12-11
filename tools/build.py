@@ -73,12 +73,13 @@ document.querySelectorAll('li[data-slug]').forEach(li=>{if(pend[li.dataset.slug]
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5000)};
 const eb=document.getElementById('edit');
 eb.onclick=()=>{const on=document.body.classList.toggle('editing');eb.textContent=on?'Done':'Edit'};
+const exitEdit=()=>{document.body.classList.remove('editing');eb.textContent='Edit'};
 document.getElementById('forget').onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);toast('Saved token removed from this device')};
 async function send(action,target,value){
  if(!tok()){const v=prompt('Paste your GitHub token (it stays on this device only):');if(!v)return false;localStorage.setItem(KEY,v.trim())}
  let r;try{r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/publish.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{action:action,target:target,value:value||''}})})}
  catch(e){alert('No connection. Try again when you are online.');return false}
- if(r.status===204)return true;
+ if(r.status===204){exitEdit();return true}
  if(r.status===401||r.status===403||r.status===404){localStorage.removeItem(KEY);alert('GitHub rejected the token ('+r.status+'). Tap the delete button again to enter a new one.')}
  else alert('Request failed ('+r.status+').');
  return false}
