@@ -12,6 +12,14 @@ on:
         description: Category for the new recipe
         required: false
         type: string
+      action:
+        description: Management action (delete_recipe or delete_category)
+        required: false
+        type: string
+      target:
+        description: Recipe slug or category name for the action
+        required: false
+        type: string
       new_category:
         description: Optional new category name (overrides category)
         required: false
@@ -51,6 +59,22 @@ jobs:
           RECIPE_JSON: ${{ inputs.recipe_json }}
         run: |
           echo "::notice title=Inputs received::url=[$URL] category=[$CATEGORY] new_category=[$NEW_CATEGORY] recipe_json_chars=${#RECIPE_JSON} recipe_json_start=[${RECIPE_JSON:0:120}]"
+      - name: Manage (delete)
+        if: ${{ inputs.action != '' }}
+        env:
+          ACTION: ${{ inputs.action }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          case "$ACTION" in
+            delete_recipe)   python tools/manage.py delete "$TARGET" ;;
+            delete_category) python tools/manage.py delete-category "$TARGET" ;;
+            *) echo "::error::unknown action: $ACTION"; exit 1 ;;
+          esac
+          git config user.name "recipe-bot"
+          git config user.email "recipe-bot@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || git commit -m "Manage: $ACTION $TARGET"
+          git push
       - name: Import recipe
         if: ${{ inputs.url != '' || inputs.recipe_json != '' }}
         env:

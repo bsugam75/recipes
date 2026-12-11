@@ -5,6 +5,7 @@
   manage.py move <slug> <category>
   manage.py rename-category <old> <new>
   manage.py delete <slug>
+  manage.py delete-category <category>   (deletes the category and all its recipes)
   manage.py order <cat1> <cat2> ...      (category display order)
 """
 import json, os, sys
@@ -27,6 +28,20 @@ def save(slug, rec):
 
 def cfg_path():
     return os.path.join(D, "config.json")
+
+
+def delete_slug(recs, slug):
+    if slug not in recs:
+        sys.exit(f"no such recipe: {slug}")
+    r = recs.pop(slug)
+    os.remove(os.path.join(R, slug + ".json"))
+    img = r.get("image")
+    if img and not any(o.get("image") == img for o in recs.values()):
+        try:
+            os.remove(os.path.join(D, img))
+        except FileNotFoundError:
+            pass
+    print(f"deleted {slug}")
 
 
 def main(a):
@@ -56,15 +71,19 @@ def main(a):
             json.dump(c, open(cfg_path(), "w"), indent=1)
         print(f"renamed {n} recipes")
     elif cmd == "delete":
-        slug = args[0]
-        r = recs[slug]
-        os.remove(os.path.join(R, slug + ".json"))
-        if r.get("image") and not any(o.get("image") == r["image"] for s, o in recs.items() if s != slug):
-            try:
-                os.remove(os.path.join(D, r["image"]))
-            except FileNotFoundError:
-                pass
-        print(f"deleted {slug}")
+        delete_slug(recs, args[0])
+    elif cmd == "delete-category":
+        name = " ".join(args).strip()
+        victims = [sl for sl, r in recs.items() if r["category"] == name]
+        if not name or not victims:
+            sys.exit(f"no recipes in category '{name}'")
+        for sl in victims:
+            delete_slug(recs, sl)
+        if os.path.exists(cfg_path()):
+            c = json.load(open(cfg_path()))
+            c["categories"] = [x for x in c.get("categories", []) if x != name]
+            json.dump(c, open(cfg_path(), "w"), indent=1)
+        print(f"deleted category '{name}' ({len(victims)} recipes)")
     elif cmd == "order":
         json.dump({"categories": args}, open(cfg_path(), "w"), indent=1); print("order saved")
     else:

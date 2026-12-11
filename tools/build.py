@@ -42,7 +42,56 @@ ol.steps li{padding:5px 0}
 .notes{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px}
 .hidden{display:none}
 .hero{width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin:6px 0 10px;display:block}
+.top{display:flex;align-items:center;justify-content:space-between}
+.editbtn{font:inherit;font-size:16px;color:var(--acc);background:none;border:0;padding:8px 4px}
+.x{display:none;font:inherit;border:0;background:none;color:#d70015;font-size:20px;line-height:1;padding:10px 14px}
+body.editing .x{display:block}
+ul.list li{position:relative}
+ul.list li .x{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.cat{display:flex;align-items:center;justify-content:space-between}
+.cat .x{position:static;font-size:13px;text-transform:none;letter-spacing:0;padding:4px 8px}
+.editonly{display:none;text-align:center;margin-top:28px;font-size:14px;color:var(--mut)}
+body.editing .editonly{display:block}
+.gone{display:none!important}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;max-width:86%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
 @media print{.back,input{display:none}}
+"""
+
+EDIT_JS = r"""
+(()=>{
+const REPO='bsugam75/recipes',KEY='recipes_gh_token',PEND='recipes_pending';
+const tok=()=>localStorage.getItem(KEY)||'';
+let pend={};try{pend=JSON.parse(localStorage.getItem(PEND)||'{}')}catch(e){}
+const now=Date.now();for(const k in pend){if(now-pend[k]>1800000)delete pend[k]}
+const savePend=()=>localStorage.setItem(PEND,JSON.stringify(pend));
+const sweep=()=>document.querySelectorAll('section.c').forEach(s=>s.classList.toggle('gone',!s.querySelector('li:not(.gone)')));
+document.querySelectorAll('li[data-slug]').forEach(li=>{if(pend[li.dataset.slug])li.classList.add('gone')});sweep();savePend();
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5000)};
+const eb=document.getElementById('edit');
+eb.onclick=()=>{const on=document.body.classList.toggle('editing');eb.textContent=on?'Done':'Edit'};
+document.getElementById('forget').onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);toast('Saved token removed from this device')};
+async function send(action,target){
+ if(!tok()){const v=prompt('Paste your GitHub token (it stays on this device only):');if(!v)return false;localStorage.setItem(KEY,v.trim())}
+ let r;try{r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/publish.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{action:action,target:target}})})}
+ catch(e){alert('No connection. Try again when you are online.');return false}
+ if(r.status===204)return true;
+ if(r.status===401||r.status===403||r.status===404){localStorage.removeItem(KEY);alert('GitHub rejected the token ('+r.status+'). Tap the delete button again to enter a new one.')}
+ else alert('Delete failed ('+r.status+').');
+ return false}
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('.x');if(!b)return;ev.preventDefault();
+ if(b.dataset.cat!==undefined){
+  const sec=b.closest('section.c'),lis=[...sec.querySelectorAll('li[data-slug]')];
+  if(!confirm('Delete the category "'+b.dataset.cat+'" and its '+lis.length+' recipe(s)? This cannot be undone.'))return;
+  if(await send('delete_category',b.dataset.cat)){lis.forEach(li=>{pend[li.dataset.slug]=Date.now();li.classList.add('gone')});savePend();sweep();toast('Deleting category... the site updates in about a minute')}
+ }else{
+  const li=b.closest('li');
+  if(!confirm('Delete "'+li.dataset.title+'"? This cannot be undone.'))return;
+  if(await send('delete_recipe',li.dataset.slug)){pend[li.dataset.slug]=Date.now();li.classList.add('gone');savePend();sweep();toast('Deleting... the site updates in about a minute')}
+ }
+});
+})();
 """
 
 SEARCH_JS = """
@@ -140,15 +189,19 @@ def recipe_page(r, slug, img=None):
 
 def index_page(cats, slugs):
     o = [HEAD.format(title=e(SITE_TITLE), root="", site=e(SITE_TITLE), css=CSS, extra="", og="")]
-    o.append(f"<h1>{e(SITE_TITLE)}</h1>")
+    o.append(f'<div class="top"><h1>{e(SITE_TITLE)}</h1><button id="edit" class="editbtn">Edit</button></div>')
     o.append('<input id="q" type="search" placeholder="Search recipes" autocomplete="off">')
     for c in cats:
         if not c["recipes"]: continue
-        o.append(f'<section class="c"><div class="cat">{e(c["name"])}</div><ul class="list">')
+        o.append(f'<section class="c"><div class="cat"><span>{e(c["name"])}</span>'
+                 f'<button class="x" data-cat="{e(c["name"])}">Delete category</button></div><ul class="list">')
         for r in c["recipes"]:
-            o.append(f'<li><a href="r/{slugs[id(r)]}.html">{e(r["title"])}</a></li>')
+            sl = slugs[id(r)]
+            o.append(f'<li data-slug="{e(sl)}" data-title="{e(r["title"])}"><a href="r/{sl}.html">{e(r["title"])}</a>'
+                     f'<button class="x" aria-label="Delete {e(r["title"])}">\u2715</button></li>')
         o.append("</ul></section>")
-    o.append(FOOT.format(root="", js=f"<script>{SEARCH_JS}</script>"))
+    o.append('<p class="editonly"><a href="#" id="forget">Forget saved token on this device</a></p><div id="toast"></div>')
+    o.append(FOOT.format(root="", js=f"<script>{SEARCH_JS}</script><script>{EDIT_JS}</script>"))
     return "".join(o)
 
 
