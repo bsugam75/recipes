@@ -1,0 +1,6 @@
+const CACHE='recipes-4874894705';
+const FILES=["./", "index.html", "manifest.json", "icon-180.png", "r/apple-oatmeal-bars.html", "r/blueberry-oat-bars.html", "r/granola-bars.html", "r/nutella-rice-krispy-bars.html", "r/chocolate-dipped-coffee-biscotti.html", "r/double-chocolate-biscotti.html", "r/chocolate-chip-biscotti.html", "r/vanilla-almond-biscotti.html", "r/triple-layer-brownie.html", "r/new-york-style-crumb-cake.html", "r/jumbo-chocolate-chip-cookies.html", "r/jumbo-death-by-chocolate-cookies.html", "r/jumbo-oatmeal-raisin-cookies.html", "r/jumbo-snickerdoodle-cookies.html", "r/banana-bread-loaf.html", "r/blueberry-lemon-loaf.html", "r/lemon-loaf.html", "r/pumpkin-loaf.html", "r/apple-cinnamon-muffins.html", "r/blueberry-muffins.html", "r/cappuccino-chip-muffins.html", "r/lemon-poppyseed-muffins.html", "r/espresso-chip-scones.html", "r/bacon-cheddar-chive-scones.html", "r/pumpkin-scones.html"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request)))});
