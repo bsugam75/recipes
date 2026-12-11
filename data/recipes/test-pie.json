@@ -1,0 +1,23 @@
+{
+ "title": "Test Pie",
+ "category": "New",
+ "yield": "8",
+ "source": "https://example.com/test-pie",
+ "ingredients": [
+  {
+   "text": "1 crust"
+  },
+  {
+   "text": "3 apples"
+  }
+ ],
+ "steps": [
+  {
+   "text": "Fill."
+  },
+  {
+   "text": "Bake."
+  }
+ ],
+ "notes": []
+}
