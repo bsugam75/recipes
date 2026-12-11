@@ -211,7 +211,7 @@ def main(data, out):
             files.append(f"r/{s}.html")
     with open(os.path.join(out, "index.html"), "w") as f:
         f.write(index_page(cats, slugs))
-    json.dump([c["name"] for c in cats] + ["+ New category..."], open(os.path.join(out, "categories.json"), "w"))
+    json.dump([c["name"] for c in cats], open(os.path.join(out, "categories.json"), "w"))
     for sz in (180, 192, 512):
         make_icon(os.path.join(out, f"icon-{sz}.png"), sz)
     json.dump({"name": SITE_TITLE, "short_name": SITE_TITLE, "start_url": "./index.html",

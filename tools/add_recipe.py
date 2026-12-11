@@ -101,6 +101,8 @@ def main(url, category, data, recipe_json=""):
         pre = json.loads(recipe_json)
         if not url:                          # phone sends the page address inside the data
             url = str(pre.get("pageUrl") or "").strip()
+    if os.environ.get("NEW_CATEGORY", "").strip():
+        category = os.environ["NEW_CATEGORY"].strip()
     if category.strip() in ("", "+ New category..."):
         category = "New"                     # fallback if no real name was chosen
     for fn in os.listdir(rd):

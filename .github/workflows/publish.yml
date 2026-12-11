@@ -12,6 +12,10 @@ on:
         description: Category for the new recipe
         required: false
         type: string
+      new_category:
+        description: Optional new category name (overrides category)
+        required: false
+        type: string
       recipe_json:
         description: Recipe data read from the page by the iPhone Shortcut (optional)
         required: false
@@ -51,6 +55,7 @@ jobs:
         env:
           URL: ${{ inputs.url }}
           CATEGORY: ${{ inputs.category }}
+          NEW_CATEGORY: ${{ inputs.new_category }}
           RECIPE_JSON: ${{ inputs.recipe_json }}
         run: |
           python tools/add_recipe.py "$URL" "$CATEGORY" data
