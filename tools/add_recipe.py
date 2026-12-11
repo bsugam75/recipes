@@ -96,12 +96,19 @@ def main(url, category, data, recipe_json=""):
     rd = os.path.join(data, "recipes")
     os.makedirs(rd, exist_ok=True)
     os.makedirs(os.path.join(data, "photos"), exist_ok=True)
+    pre = {}
+    if recipe_json.strip():
+        pre = json.loads(recipe_json)
+        if not url:                          # phone sends the page address inside the data
+            url = str(pre.get("pageUrl") or "").strip()
+    if category.strip() in ("", "+ New category..."):
+        category = "New"                     # fallback if no real name was chosen
     for fn in os.listdir(rd):
-        if fn.endswith(".json") and json.load(open(os.path.join(rd, fn))).get("source") == url:
+        if url and fn.endswith(".json") and json.load(open(os.path.join(rd, fn))).get("source") == url:
             print(f"Already added: {fn}")
             return 0
     if recipe_json.strip():
-        r = find_recipe(json.loads(recipe_json))   # data supplied by the phone
+        r = find_recipe(pre)                  # data supplied by the phone
     else:
         r = get_recipe(fetch(url))
     if not r:

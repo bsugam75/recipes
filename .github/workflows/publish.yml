@@ -47,7 +47,7 @@ jobs:
         run: |
           echo "::notice title=Inputs received::url=[$URL] category=[$CATEGORY] recipe_json_chars=${#RECIPE_JSON} recipe_json_start=[${RECIPE_JSON:0:120}]"
       - name: Import recipe
-        if: ${{ inputs.url != '' }}
+        if: ${{ inputs.url != '' || inputs.recipe_json != '' }}
         env:
           URL: ${{ inputs.url }}
           CATEGORY: ${{ inputs.category }}
