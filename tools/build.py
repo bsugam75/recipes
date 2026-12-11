@@ -281,10 +281,22 @@ def main(data, out):
     with open(os.path.join(out, "sw.js"), "w") as f:
         f.write(f"""const CACHE='recipes-{ver}';
 const FILES={json.dumps(precache)};
-self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))}});
+self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{{cache:'reload'}}))))).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
+// Network first (fresh when online, 4s timeout), cache fallback so it still works offline.
 self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;
- e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(hit=>hit||fetch(e.request)))}});
+ e.respondWith((async()=>{{
+  const c=await caches.open(CACHE);
+  try{{
+   const r=await Promise.race([fetch(e.request,{{cache:'reload'}}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]);
+   if(r&&r.ok&&e.request.url.startsWith(self.location.origin))c.put(e.request,r.clone());
+   return r;
+  }}catch(err){{
+   const hit=await c.match(e.request,{{ignoreSearch:true}});
+   if(hit)return hit;
+   throw err;
+  }}
+ }})())}});
 """)
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"Built {sum(len(c['recipes']) for c in cats)} recipes in {len(cats)} categories -> {out} (cache v{ver})")
