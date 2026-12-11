@@ -62,7 +62,7 @@ def get_recipe(page):
 
 def page_lines(page):
     """Visible text of a page as a list of lines."""
-    t = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|form)[^>]*>.*?</\1>", " ", page)
+    t = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|form|head)[^>]*>.*?</\1>", " ", page)
     t = re.sub(r"(?i)<br\s*/?>|</(p|div|li|ul|ol|h[1-6]|tr|section|article)>", "\n", t)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     out = []
@@ -89,7 +89,7 @@ def _meta(page, lines):
     m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', page, re.I) \
         or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I) or re.search(r"<title>(.*?)</title>", page, re.S | re.I)
     title = clean(m.group(1)) if m else "Recipe"
-    title = re.split(r"\s+[|–—-]\s+", title)[0]
+    title = re.split(r"\s+[|–—»-]\s+", title)[0]
     im = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page, re.I)
     return title, (im.group(1) if im else None)
 
