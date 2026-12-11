@@ -60,6 +60,52 @@ def get_recipe(page):
     return None
 
 
+def page_lines(page):
+    """Visible text of a page as a list of lines."""
+    t = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|form)[^>]*>.*?</\1>", " ", page)
+    t = re.sub(r"(?i)<br\s*/?>|</(p|div|li|ul|ol|h[1-6]|tr|section|article)>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    out = []
+    for ln in t.split("\n"):
+        ln = re.sub(r"\s+", " ", ln.replace("\xa0", " ")).strip()
+        if ln:
+            out.append(ln)
+    return out
+
+
+ING_H = re.compile(r"^ingredients?\b[\s:]*$", re.I)
+STEP_H = re.compile(r"^(instructions?|directions?|method|preparation|steps?|how to make( it)?)\b[\s:]*$", re.I)
+END_H = re.compile(r"^(notes?|tips?|nutrition|nutritional|print|share|pin|did you make|you (may|might) also|related|leave a|comments?|more recipes|recipe notes|storage|enjoy)\b", re.I)
+
+
+def html_recipe(page, url):
+    """Best effort: read Ingredients/Directions sections out of plain post text."""
+    lines = page_lines(page)
+    for i, ln in enumerate(lines):
+        if not ING_H.match(ln):
+            continue
+        j = next((k for k in range(i + 1, min(i + 60, len(lines))) if STEP_H.match(lines[k])), None)
+        if j is None:
+            continue
+        ings = [x for x in lines[i + 1:j] if not x.endswith(":") or re.search(r"\d", x)]
+        steps = []
+        for x in lines[j + 1:j + 60]:
+            if END_H.match(x):
+                break
+            steps.append(x)
+        if len(ings) >= 2 and steps:
+            m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', page, re.I) \
+                or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I) or re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+            title = clean(m.group(1)) if m else "Recipe"
+            title = re.split(r"\s+[|–—-]\s+", title)[0]
+            im = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page, re.I)
+            yl = next((x for x in lines[max(0, i - 8):i] if re.match(r"(yield|serves?|makes|servings)\b", x, re.I)), "")
+            return {"name": title, "recipeIngredient": ings, "recipeInstructions": steps,
+                    "recipeYield": re.sub(r"^(yield|serves?|makes|servings)\b[:\s]*", "", yl, flags=re.I),
+                    "image": im.group(1) if im else None}
+    return None
+
+
 def steps_of(instr):
     out = []
     if isinstance(instr, str):
@@ -110,12 +156,13 @@ def main(url, category, data, recipe_json=""):
             print(f"Already added: {fn}")
             return 0
     page_text = ""
-    if recipe_json.strip():
-        r = find_recipe(pre)                  # data supplied by the phone
-    else:
+    r = find_recipe(pre) if recipe_json.strip() else None   # data supplied by the phone
+    if not r and url:                                       # otherwise fetch the page ourselves
         page_text = fetch(url)
-        r = get_recipe(page_text)
-    if not r and not recipe_json.strip():
+        r = get_recipe(page_text) or html_recipe(page_text, url)
+        if r and not r.get("@type"):
+            print("note: read recipe from the page text (no structured data)")
+    if not r and page_text:
         try:
             import collections
             blocks = re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', page_text, re.S | re.I)
