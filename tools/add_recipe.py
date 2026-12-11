@@ -109,10 +109,30 @@ def main(url, category, data, recipe_json=""):
         if url and fn.endswith(".json") and json.load(open(os.path.join(rd, fn))).get("source") == url:
             print(f"Already added: {fn}")
             return 0
+    page_text = ""
     if recipe_json.strip():
         r = find_recipe(pre)                  # data supplied by the phone
     else:
-        r = get_recipe(fetch(url))
+        page_text = fetch(url)
+        r = get_recipe(page_text)
+    if not r and not recipe_json.strip():
+        try:
+            import collections
+            blocks = re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', page_text, re.S | re.I)
+            types = []
+            for b in blocks:
+                try:
+                    d = json.loads(b.strip())
+                except ValueError as ex:
+                    types.append("INVALID_JSON(" + str(ex)[:40] + ")"); continue
+                def ty(n):
+                    if isinstance(n, list): return [ty(x) for x in n]
+                    if isinstance(n, dict): return [n.get("@type")] + ([ty(n["@graph"])] if "@graph" in n else [])
+                    return None
+                types.append(ty(d))
+            print(f"::notice title=Page diagnostics::len={len(page_text)} ldjson_blocks={len(blocks)} types={json.dumps(types)[:400]} has_Recipe_word={'Recipe' in page_text} wprm={'wprm' in page_text.lower()}")
+        except Exception as ex:
+            print(f"::notice title=Page diagnostics::failed {ex}")
     if not r:
         print("::error::no recipe data found on that page (site may be paywalled or blocking bots)")
         return 2
