@@ -130,6 +130,11 @@ def main(url, category, data, recipe_json=""):
                     if isinstance(n, dict): return [n.get("@type")] + ([ty(n["@graph"])] if "@graph" in n else [])
                     return None
                 types.append(ty(d))
+            cls = sorted({c for m in re.findall(r'class=["\']([^"\']+)["\']', page_text) for c in m.split()
+                          if re.search(r'ingredient|instruction|direction|recipe|method|step', c, re.I)})
+            print(f"::notice title=Page classes::{cls[:60]}")
+            i = page_text.lower().find("ingredients")
+            print(f"::notice title=Page snippet::{clean(page_text[max(0,i-200):i+600])[:500]}")
             print(f"::notice title=Page diagnostics::len={len(page_text)} ldjson_blocks={len(blocks)} types={json.dumps(types)[:400]} has_Recipe_word={'Recipe' in page_text} wprm={'wprm' in page_text.lower()}")
         except Exception as ex:
             print(f"::notice title=Page diagnostics::failed {ex}")
